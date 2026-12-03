@@ -1,7 +1,7 @@
 # see https://docs.honeycomb.io/getting-data-in/otel-collector/
 
 extensions:
-  basicauth/server:
+  basic_auth/server:
     htpasswd:
       inline: |
           ${BASIC_AUTH_USER}:${BASIC_AUTH_PASSWORD}
@@ -15,7 +15,7 @@ receivers:
       http:
         endpoint: 0.0.0.0:4318
         auth:
-          authenticator: basicauth/server
+          authenticator: basic_auth/server
 
 processors:
   batch:
@@ -44,7 +44,7 @@ service:
   telemetry:
     logs:
       level: "${LOG_LEVEL}"
-  extensions: [basicauth/server, health_check]
+  extensions: [basic_auth/server, health_check]
   pipelines:
     traces:
       receivers: [otlp]
